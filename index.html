@@ -69,7 +69,7 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0 24px}
 .head p{color:var(--mute);font-size:15px;max-width:38ch;text-align:right}
 
 /* video grid */
-.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.vgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 32px}.vgrid>*{grid-column:span 2}.vgrid>:nth-child(-n+2){grid-column:span 3}
 .card{display:block;width:100%;text-align:left}
 .thumb{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--slot)}
 .thumb img,.thumb video{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
@@ -115,6 +115,26 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0 24px}
 .xp-org{color:var(--acc);font-size:16px;margin:6px 0 16px}
 .xp p{font-size:clamp(16px,1.3vw,18px);line-height:1.7;color:var(--soft);max-width:60ch}
 @media(max-width:980px){.xp{grid-template-columns:minmax(0,1fr)}}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink);border:1px solid rgba(242,239,233,.35);border-radius:999px;padding:6px 14px 6px 12px;margin-bottom:18px;background:rgba(7,7,10,.35);backdrop-filter:blur(4px)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#5fd38a;box-shadow:0 0 0 0 rgba(95,211,138,.6);animation:pulseg 2s infinite}
+@keyframes pulseg{70%{box-shadow:0 0 0 9px rgba(95,211,138,0)}100%{box-shadow:0 0 0 0 rgba(95,211,138,0)}}
+.hero-left{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;padding:13px 24px;border-radius:999px;transition:background .2s,color .2s,transform .2s;text-shadow:none}
+.cta:hover{background:var(--acc);color:var(--ink);transform:translateY(-1px)}
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.svc{border:1px solid var(--line);border-radius:8px;padding:24px 22px 26px;background:rgba(242,239,233,.025);transition:border-color .2s,background .2s}
+.svc:hover{border-color:rgba(242,239,233,.35);background:rgba(242,239,233,.05)}
+.svc-n{display:block;color:var(--acc);font-size:13px;letter-spacing:.14em;margin-bottom:28px}
+.svc h3{font-family:'Archivo Black';font-weight:400;font-size:19px;line-height:1.15;text-transform:uppercase;margin-bottom:12px}
+.svc p{font-size:15px;line-height:1.6;color:var(--soft)}
+.svc-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.svc-cta p{font-size:clamp(16px,1.4vw,19px);color:var(--soft)}
+.contact-lead{font-size:clamp(17px,1.4vw,20px);color:var(--soft);margin-top:28px}
+.big-mail{display:inline-block;margin-top:14px;font-size:clamp(22px,3.4vw,44px);font-weight:600;border-bottom:2px solid var(--acc);padding-bottom:4px;transition:color .2s;word-break:break-all}
+.big-mail:hover{color:var(--acc)}
+@media(max-width:1180px){.svcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.svcs{grid-template-columns:minmax(0,1fr)}.svc-n{margin-bottom:14px}}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,7vw,96px)}
 .about .disp{font-size:clamp(28px,3vw,40px);line-height:1.1}
@@ -145,7 +165,7 @@ footer a:hover{color:var(--ink)}
 .lb-prev{left:14px}.lb-next{right:14px}
 
 @media(max-width:980px){
-  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid>*,.vgrid>:nth-child(-n+2){grid-column:auto}
   .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid>*,.sgrid>:nth-child(n+4){grid-column:auto}.sgrid>:first-child{grid-column:1/-1}
   .prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow>:last-child{grid-column:1/-1}
   .pgrid,.about{grid-template-columns:minmax(0,1fr)}
@@ -171,16 +191,17 @@ footer a:hover{color:var(--ink)}
 
 <nav><div class="wrap">
   <a class="logo" href="#top">Anwesha Ghosh</a>
-  <div class="links"><a href="#work">3D</a><a href="#posters">Posters</a><a href="#events">Event design</a><a href="#about">About</a><a class="pill" href="#contact">Contact</a></div>
+  <div class="links"><a href="#work">3D</a><a href="#posters">Posters</a><a href="#events">Event design</a><a href="#services">Services</a><a href="#about">About</a><a class="pill" href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="hero" id="top">
   <video id="heroVid" src="media/ocean.mp4" poster="img/ocean.jpg" autoplay muted loop playsinline aria-label="Storm — Blender ocean animation"></video>
   <div class="wrap">
+    <div class="avail"><i></i>Open to freelance projects</div>
     <div class="eyebrow">3D artist &amp; graphic designer — Kolkata, India</div>
     <h1 class="disp">Moody worlds,<br><span class="outline">loud posters.</span></h1>
     <div class="hero-row">
-      <p>I build cinematic scenes in Blender and design posters full of grain, texture and type.</p>
+      <div class="hero-left"><p>I build cinematic 3D environments in Blender and design posters full of grain, texture and type.</p><a class="cta" href="#contact">Work with me <span aria-hidden="true">→</span></a></div>
       <button class="now" id="heroOpen"><i></i>Now playing — Storm, Blender animation</button>
     </div>
   </div>
@@ -220,9 +241,24 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<section id="services">
+  <div class="glow" style="width:620px;height:620px;right:-260px;top:160px;background:#2b4fa8"></div>
+  <div class="wrap">
+    <div class="head"><h2 class="disp"><span class="num">04</span>Services</h2><p>What you can hire me for.</p></div>
+    <div class="svcs">
+      <div class="svc"><span class="svc-n">01</span><h3>3D environments</h3><p>Cinematic scenes and worlds built in Blender, from snowy chalets to ruined temples.</p></div>
+      <div class="svc"><span class="svc-n">02</span><h3>3D animation and motion loops</h3><p>Short animated renders for reels, ads, websites and title sequences.</p></div>
+      <div class="svc"><span class="svc-n">03</span><h3>Product renders</h3><p>Objects modelled, lit and rendered for ads, launches and social media.</p></div>
+      <div class="svc"><span class="svc-n">04</span><h3>Posters and graphic design</h3><p>Expressive, type-led posters and artwork with grain, texture and character.</p></div>
+      <div class="svc"><span class="svc-n">05</span><h3>Event branding</h3><p>Logos, posters, standees, brochures and social posts that give an event one look.</p></div>
+    </div>
+    <div class="svc-cta"><p>Have something in mind? I take on freelance projects of all sizes.</p><a class="cta" href="mailto:anweshagh.in@gmail.com?subject=Project%20enquiry">Start a project <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
-    <div class="head"><h2 class="disp"><span class="num">04</span>Experience</h2></div>
+    <div class="head"><h2 class="disp"><span class="num">05</span>Experience</h2></div>
     <div class="xp">
       <div class="xp-when">Sep 2026 – present</div>
       <div>
@@ -284,13 +320,13 @@ footer a:hover{color:var(--ink)}
 
 <section id="about">
   <div class="wrap">
-    <div class="head"><h2 class="disp"><span class="num">05</span>About</h2></div>
+    <div class="head"><h2 class="disp"><span class="num">06</span>About</h2></div>
     <div class="about">
       <div class="disp">I make things that feel like a half-remembered dream.</div>
       <div>
         <p>I'm Anwesha, a 3D artist and graphic designer based in Kolkata. I spend most of my time in Blender, building quiet, cinematic scenes and learning how light changes a story.</p>
         <p>Alongside 3D, I've led design for college events and societies — posters, standees, brochures, logos — so I care as much about type and layout as I do about renders.</p>
-        <div class="chips"><span>Blender</span><span>Lighting</span><span>Animation</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>2D animation</span></div>
+        <div class="chips"><span>Blender</span><span>3D environments</span><span>Lighting</span><span>Animation</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>2D animation</span></div>
       </div>
     </div>
   </div>
@@ -299,11 +335,12 @@ footer a:hover{color:var(--ink)}
 <section class="contact" id="contact">
   <div class="glow" style="width:700px;height:700px;right:-280px;top:120px;background:#c98a2b"></div>
   <div class="wrap">
-    <span style="display:block;color:var(--acc);font-size:14px;letter-spacing:.14em">06</span>
-    <h2 class="disp" style="margin-top:14px">Let's make<br><span class="outline">something.</span></h2>
+    <span style="display:block;color:var(--acc);font-size:14px;letter-spacing:.14em">07</span>
+    <h2 class="disp" style="margin-top:14px">Have a project<br><span class="outline">in mind?</span></h2>
+    <p class="contact-lead">Tell me what you are making, and I will get back to you.</p>
+    <a class="big-mail" href="mailto:anweshagh.in@gmail.com?subject=Project%20enquiry">anweshagh.in@gmail.com <span aria-hidden="true">↗</span></a>
     <div class="crow">
-      <div><small>Email</small><a href="mailto:anweshagh.in@gmail.com">anweshagh.in@gmail.com</a></div>
-      <div><small>Instagram</small><a href="https://www.instagram.com/sleepwasdreaming/">@sleepwasdreaming</a></div>
+            <div><small>Instagram</small><a href="https://www.instagram.com/sleepwasdreaming/">@sleepwasdreaming</a></div>
       <div><small>Based in</small>Kolkata, India</div>
     </div>
     <footer><span>© Anwesha Ghosh</span><a href="#top">Back to top ↑</a></footer>
@@ -321,6 +358,8 @@ footer a:hover{color:var(--ink)}
 <script>
 {
 const videos=[
+  {k:'chalet',t:'Winter Chalet',g:'Blender · 3D environment',d:'0:12'},
+  {k:'fireside',t:'Fireside',g:'Blender · 3D environment',d:'0:10'},
   {k:'temple',t:'Golden Hour Temple',g:'Blender · Animation',d:'0:16'},
   {k:'corridor',t:'Particle Corridor',g:'Blender · Animation',d:'0:21'},
   {k:'phone',t:'Retro Phone',g:'Blender · Motion',d:'0:08'},
